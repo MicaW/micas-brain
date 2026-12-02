@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps I've built — BRAIN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0b0c; --paper:#f4f4ef; --lime:#d6ff3f; --orange:#ff5a2b; --lilac:#b7a5ff; --pink:#ffb3ee; --aqua:#5fd6c8; --yellow:#ffe770;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --sans:"Hanken Grotesk",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--ink)}
+body{margin:0;font-family:var(--sans);color:var(--paper);background:var(--ink);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(rgba(244,244,239,.07) 1px,transparent 1.2px);background-size:22px 22px}
+::selection{background:var(--lime);color:var(--ink)}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
+.wrap{max-width:960px;margin:0 auto;padding:28px 24px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.back{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:800 30px/1 var(--display);font-variation-settings:"wdth" 75;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px var(--lime);min-height:44px}
+.back svg{stroke:var(--lime)}
+h1{margin:44px 0 10px;font:800 clamp(52px,9vw,112px)/.84 var(--display);font-variation-settings:"wdth" 75,"opsz" 96;letter-spacing:-.04em}
+h1 span{color:var(--lime)}
+.lede{margin:0 0 40px;font:500 18px/1.45 var(--sans);color:#d9d9d3;max-width:44ch}
+.list{display:flex;flex-direction:column;gap:28px}
+.app{background:var(--paper);color:var(--ink);border-radius:30px;padding:24px;box-shadow:0 0 0 6px var(--paper),0 22px 44px rgba(0,0,0,.45)}
+.app:nth-child(odd){rotate:-.6deg}.app:nth-child(even){rotate:.6deg}
+.head{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}
+.icon{width:96px;height:96px;border-radius:24px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px rgba(11,11,12,.12);display:block}
+.icon img,.icon svg{width:100%;height:100%;display:block}
+.app h2{margin:0 0 4px;font:700 clamp(26px,3.2vw,34px)/1 var(--display);letter-spacing:-.025em}
+.meta{margin:0;font:600 14px/1.3 var(--sans);color:#55554f}
+.tag{display:inline-block;margin-top:8px;font:700 12px/1 var(--sans);padding:6px 10px;border-radius:999px;background:var(--k)}
+.get{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font:700 15px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .4s var(--ease),background .3s var(--ease)}
+.btn.main{background:var(--ink);color:var(--lime)}
+.btn.main:hover{transform:scale(1.05)}
+.btn.alt{border:1.5px solid var(--ink)}
+.btn.alt:hover{background:var(--ink);color:var(--paper)}
+.about{margin:20px 0 0;font:500 16px/1.55 var(--sans);max-width:62ch;color:#232325}
+.shots{display:flex;gap:14px;overflow-x:auto;margin:20px -24px -4px;padding:4px 24px 10px;scroll-snap-type:x mandatory}
+.shots figure{margin:0;flex:none;scroll-snap-align:start}
+.shots img{display:block;width:210px;height:auto;border-radius:20px;border:4px solid var(--ink);background:#ddd}
+.shots figcaption{font:600 12px/1.3 var(--sans);color:#55554f;margin-top:6px}
+@media (max-width:640px){
+  .wrap{padding:18px 16px 60px}
+  h1{margin-top:30px}
+  .head{grid-template-columns:auto 1fr;gap:14px}
+  .icon{width:72px;height:72px;border-radius:18px}
+  .get{grid-column:1/-1;flex-direction:row}
+  .get .btn{flex:1}
+  .app{padding:18px;border-radius:24px}
+  .shots{margin:18px -18px 0;padding:4px 18px 10px}
+  .shots img{width:168px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="../" aria-label="Back to BRAIN"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>BRAIN</a>
+  </header>
+
+  <h1>Apps I've <span>built</span></h1>
+  <p class="lede">Tools and skills I made for myself, mostly with Claude.</p>
+
+  <main class="list">
+    <article class="app" style="--k:var(--yellow)">
+      <div class="head">
+        <span class="icon"><img src="img/wall-icon.png" alt="" width="96" height="96"></span>
+        <div>
+          <h2>Wall of Work</h2>
+          <p class="meta">Productivity · Web app for iPhone</p>
+          <span class="tag">App</span>
+        </div>
+        <div class="get">
+          <a class="btn main" href="https://github.com/MicaW/to-do-app">See it on GitHub</a>
+        </div>
+      </div>
+      <p class="about">My to-do wall. Tasks sit as bright pill cards grouped by deadline. I say a task out loud and it picks out the day and the category. Twenty-minute focus sessions keep me going, and finished tasks get swiped off into a Ta-da list.</p>
+      <div class="shots">
+        <figure><img src="img/wall-1.jpg" alt="Wall of Work on a phone: an empty wall asking what's on your mind, with example task cards and a Talk or type button" width="210" height="455" loading="lazy"></figure>
+      </div>
+    </article>
+
+    <article class="app" style="--k:var(--aqua)">
+      <div class="head">
+        <span class="icon"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#ff5a1f"/><rect x="16" y="28" width="68" height="50" rx="6" fill="#f2efe6"/><path d="M16 34 L50 58 L84 34" fill="none" stroke="#0c0c0c" stroke-width="6" stroke-linejoin="round"/><text x="50" y="20" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-weight="800" font-size="11" fill="#0c0c0c">[ PIMP ]</text></svg></span>
+        <div>
+          <h2>Pimp my inbox</h2>
+          <p class="meta">Email · Claude skill</p>
+          <span class="tag">Skill</span>
+        </div>
+        <div class="get">
+          <a class="btn main" href="https://github.com/MicaW/pimp-myinbox">Get the skill</a>
+        </div>
+      </div>
+      <p class="about">A Claude skill that sorts my Gmail into labels and turns it into a private dashboard I can actually take in: what I need to do, what's coming up, what I've bought, what I'm owed and what my newsletters said. It refreshes every week.</p>
+      <div class="shots">
+        <figure><img src="img/pimp-1.jpg" alt="The Today tab, with money owed, deadlines and a to-do list" width="210" height="525" loading="lazy"><figcaption>Today · sample data</figcaption></figure>
+        <figure><img src="img/pimp-3.jpg" alt="The News tab, summarising newsletters" width="210" height="525" loading="lazy"><figcaption>News · sample data</figcaption></figure>
+        <figure><img src="img/pimp-4.jpg" alt="The Money tab, with spending and refunds" width="210" height="525" loading="lazy"><figcaption>Money · sample data</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="app" style="--k:var(--pink)">
+      <div class="head">
+        <span class="icon"><img src="img/japan-icon.png" alt="" width="96" height="96"></span>
+        <div>
+          <h2>Lampteys on Tour</h2>
+          <p class="meta">Travel · Offline web app</p>
+          <span class="tag">Travel companion</span>
+        </div>
+        <div class="get">
+          <a class="btn main" href="https://micaw.github.io/japanitinerary/">Open</a>
+          <a class="btn alt" href="https://github.com/MicaW/japanitinerary">Code</a>
+        </div>
+      </div>
+      <p class="about">The travel companion I built for a trip around Japan with my dad. It works offline, goes day by day, maps each area, and keeps every option as a pick and mix of things to see, eat, drink and do.</p>
+      <div class="shots">
+        <figure><img src="img/japan-1.jpg" alt="Lampteys on Tour home screen, with a route map of Kyoto, Ine, Kiso Valley and Tokyo" width="210" height="455" loading="lazy"></figure>
+      </div>
+    </article>
+  </main>
+</div>
+</body>
+</html>

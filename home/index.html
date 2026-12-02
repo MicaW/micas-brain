@@ -132,6 +132,11 @@ body[data-dir="notebook"] .dir-notebook{display:block}
 .s-ethics{width:clamp(210px,17vw,250px);aspect-ratio:1;right:8vw;top:12vh;rotate:10deg}
 .s-facil{width:clamp(240px,20vw,300px);height:clamp(130px,10.5vw,160px);right:10vw;bottom:19vh;rotate:-5deg}
 .chest-tag{position:absolute;left:0;top:0;font:700 clamp(14px,1.2vw,18px)/1 var(--sans);padding:12px 18px;border-radius:999px;background:var(--yellow);color:var(--ink);box-shadow:0 0 0 4px var(--paper),0 10px 18px rgba(0,0,0,.45);white-space:nowrap;will-change:transform;pointer-events:none}
+.s-apps{width:clamp(200px,15vw,230px);height:clamp(180px,13.5vw,205px);right:6vw;top:41vh;rotate:6deg}
+.s-apps strong{font-size:clamp(24px,2vw,30px)}
+.s-apps .pills{display:flex;flex-direction:column;gap:4px;align-items:center;margin-bottom:10px}
+.s-apps .pills i{display:block;height:9px;border-radius:9px;background:var(--ink)}
+.s-apps .pills i:nth-child(1){width:46px}.s-apps .pills i:nth-child(2){width:34px}.s-apps .pills i:nth-child(3){width:40px}
 .s-mini{position:absolute;touch-action:none;cursor:grab;user-select:none;font:700 14px/1 var(--sans);padding:12px 16px;border-radius:999px;color:var(--ink);box-shadow:0 0 0 4px var(--paper),0 10px 18px rgba(0,0,0,.45)}
 .m1{background:var(--pink);left:12vw;bottom:22vh;rotate:6deg}
 .m2{background:var(--aqua);right:28vw;top:8vh;rotate:-9deg;border-radius:14px;padding:16px}
@@ -162,6 +167,10 @@ body[data-dir="notebook"] .dir-notebook{display:block}
 .fact .toggle-ico{display:none}
 /* ---------- phones ---------- */
 @media (max-width:720px){
+  .s-apps{width:136px;height:124px;left:3vw;right:auto;top:17vh;rotate:-6deg}
+  .s-apps strong{font-size:19px}
+  .s-apps .pills{margin-bottom:6px}
+  .s-apps .pills i{height:6px}
   .fact{left:12px;bottom:12px;width:auto;right:12px;padding:12px 14px;rotate:0deg}
   .fact.collapsed{right:auto;width:auto;padding:10px 14px;rotate:-2deg}
   .fact.collapsed .fact-chips,.fact.collapsed .fact-body,.fact.collapsed .fact-foot,.fact.collapsed .fact-date{display:none}
@@ -236,6 +245,10 @@ body[data-dir="notebook"] .dir-notebook{display:block}
   <a class="sticker s-ethics" href="https://ethics-fieldnotes.beadedimpala2.chatgpt.site/" data-drag>
     <svg class="cut" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 6 L122 38 L160 26 L160 64 L196 82 L172 112 L190 148 L152 152 L140 190 L106 172 L72 194 L62 156 L22 150 L38 114 L8 86 L44 66 L42 28 L80 38 Z" fill="#b7a5ff" stroke="#f4f4ef" stroke-width="7" stroke-linejoin="round"/></svg>
     <span class="in"><strong>AI<br>Ethics</strong><small>How do we use AI ethically?</small></span>
+  </a>
+  <a class="sticker s-apps" href="https://micaw.github.io/micas-brain/apps/" data-drag>
+    <svg class="cut" viewBox="0 0 220 200" preserveAspectRatio="none" aria-hidden="true"><rect x="6" y="6" width="208" height="188" rx="46" fill="#ffb3ee" stroke="#f4f4ef" stroke-width="8"/></svg>
+    <span class="in"><span class="pills" aria-hidden="true"><i></i><i></i><i></i></span><strong>Apps I've built</strong><small>Tools and skills I made for myself</small></span>
   </a>
   <a class="sticker s-facil" href="#facilitation" data-drag>
     <svg class="cut" viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true"><path d="M30 8 H270 A22 22 0 0 1 292 30 V58 A22 22 0 0 0 292 102 V130 A22 22 0 0 1 270 152 H30 A22 22 0 0 1 8 130 V102 A22 22 0 0 0 8 58 V30 A22 22 0 0 1 30 8 Z" fill="#ff5a2b" stroke="#f4f4ef" stroke-width="8"/></svg>
@@ -569,7 +582,7 @@ resize();
 const chestPt=new THREE.Vector3(), chestTag=document.getElementById('chestTag');
 let last=performance.now(), t0=last;
 function frame(now){
-  const dt=Math.min(.05,(now-last)/1000); last=now; const t=(now-t0)/1000;
+  const dt=Math.min(.05,Math.max(0,(now-last)/1000)); last=now; const t=(now-t0)/1000;
   // wandering seed keeps the field alive when nobody's touching it
   const idle=now-lastMove>2600;
   simMat.uniforms.uW.value.set(.5+.38*Math.sin(t*.13), .5+.36*Math.sin(t*.21+1.3));
