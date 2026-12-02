@@ -5,5 +5,5 @@ import { cpSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 mkdirSync('dist', { recursive: true });
 cpSync('home', 'dist', { recursive: true, filter: (src) => !src.endsWith('facts-extra.json') });
-console.log('BRAIN homepage and apps page copied to dist/');
+console.log('BRAIN homepage, apps and ideas pages copied to dist/');
 execFileSync(process.execPath, ['scripts/build-facts.mjs', 'dist/facts.json'], { stdio: 'inherit' });

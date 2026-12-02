@@ -137,6 +137,10 @@ body[data-dir="notebook"] .dir-notebook{display:block}
 .s-apps .pills{display:flex;flex-direction:column;gap:4px;align-items:center;margin-bottom:10px}
 .s-apps .pills i{display:block;height:9px;border-radius:9px;background:var(--ink)}
 .s-apps .pills i:nth-child(1){width:46px}.s-apps .pills i:nth-child(2){width:34px}.s-apps .pills i:nth-child(3){width:40px}
+.cs{display:inline-block;margin:8px auto 0;font:700 11px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:var(--ink);color:var(--paper)}
+.s-ideas{width:clamp(190px,14vw,215px);height:clamp(140px,10.5vw,158px);right:2vw;bottom:10px;rotate:-4deg}
+.s-ideas .in{padding:0 10% 12%}
+.s-ideas strong{font-size:clamp(22px,1.8vw,27px)}
 .s-mini{position:absolute;touch-action:none;cursor:grab;user-select:none;font:700 14px/1 var(--sans);padding:12px 16px;border-radius:999px;color:var(--ink);box-shadow:0 0 0 4px var(--paper),0 10px 18px rgba(0,0,0,.45)}
 .m1{background:var(--pink);left:12vw;bottom:22vh;rotate:6deg}
 .m2{background:var(--aqua);right:28vw;top:8vh;rotate:-9deg;border-radius:14px;padding:16px}
@@ -167,6 +171,10 @@ body[data-dir="notebook"] .dir-notebook{display:block}
 .fact .toggle-ico{display:none}
 /* ---------- phones ---------- */
 @media (max-width:720px){
+  .s-ideas{width:132px;height:100px;right:3vw;bottom:auto;top:43vh;rotate:5deg}
+  .s-ideas strong{font-size:16px}
+  .s-ideas small{display:none}
+  .cs{margin-top:5px;font-size:10px;padding:4px 7px}
   .s-apps{width:136px;height:124px;left:3vw;right:auto;top:17vh;rotate:-6deg}
   .s-apps strong{font-size:19px}
   .s-apps .pills{margin-bottom:6px}
@@ -250,9 +258,13 @@ body[data-dir="notebook"] .dir-notebook{display:block}
     <svg class="cut" viewBox="0 0 220 200" preserveAspectRatio="none" aria-hidden="true"><rect x="6" y="6" width="208" height="188" rx="46" fill="#ffb3ee" stroke="#f4f4ef" stroke-width="8"/></svg>
     <span class="in"><span class="pills" aria-hidden="true"><i></i><i></i><i></i></span><strong>Apps I've built</strong><small>Tools and skills I made for myself</small></span>
   </a>
-  <a class="sticker s-facil" href="#facilitation" data-drag>
+  <a class="sticker s-ideas" href="https://micaw.github.io/micas-brain/ideas/" data-drag>
+    <svg class="cut" viewBox="0 0 220 160" preserveAspectRatio="none" aria-hidden="true"><path d="M30 8 H190 A24 24 0 0 1 214 32 V104 A24 24 0 0 1 190 128 H96 L62 154 L66 128 H30 A24 24 0 0 1 6 104 V32 A24 24 0 0 1 30 8 Z" fill="#5fd6c8" stroke="#f4f4ef" stroke-width="8" stroke-linejoin="round"/></svg>
+    <span class="in"><strong>Business ideas</strong><small>Beam, Offsite, Shift and NewOld</small></span>
+  </a>
+  <a class="sticker s-facil" href="#facilitation" aria-label="Facilitation, coming soon" data-drag>
     <svg class="cut" viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true"><path d="M30 8 H270 A22 22 0 0 1 292 30 V58 A22 22 0 0 0 292 102 V130 A22 22 0 0 1 270 152 H30 A22 22 0 0 1 8 130 V102 A22 22 0 0 0 8 58 V30 A22 22 0 0 1 30 8 Z" fill="#ff5a2b" stroke="#f4f4ef" stroke-width="8"/></svg>
-    <span class="in"><strong>Facilitation</strong><small>Can I be more creative in how I run workshops?</small></span>
+    <span class="in"><strong>Facilitation</strong><small>Can I be more creative in how I run workshops?</small><span class="cs">Coming soon</span></span>
   </a>
 </nav>
 
